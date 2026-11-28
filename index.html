@@ -24,9 +24,30 @@
         --green-dark: #193f31;
         --mint: #e2eee5;
         --orange: #b96c45;
+        --card-muted: #53685b;
+        --tag-bg: #f0f2ec;
+        --tag-text: #52635a;
+        --skill-bg: #faf9f5;
         --sans: "DM Sans", sans-serif;
         --display: "Manrope", sans-serif;
         --mono: "DM Mono", monospace;
+      }
+
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --paper: #141b17;
+        --card: #1b241e;
+        --ink: #e8eee8;
+        --muted: #a4b0a7;
+        --line: #354139;
+        --green: #9ac9a7;
+        --green-dark: #193f31;
+        --mint: #24352a;
+        --orange: #e19a70;
+        --card-muted: #c1d0c4;
+        --tag-bg: #2a3830;
+        --tag-text: #c3d4c6;
+        --skill-bg: #1b241e;
       }
 
       * { box-sizing: border-box; }
@@ -164,7 +185,7 @@
         font: 700 36px/.99 var(--display);
         letter-spacing: -.07em;
       }
-      .hero-card p { margin: 0; color: #53685b; font-size: 13px; line-height: 1.6; }
+      .hero-card p { margin: 0; color: var(--card-muted); font-size: 13px; line-height: 1.6; }
       .year-pill {
         position: absolute;
         z-index: 1;
@@ -222,9 +243,100 @@
       .tag {
         padding: 6px 9px;
         border-radius: 2px;
-        background: #f0f2ec;
-        color: #52635a;
+        background: var(--tag-bg);
+        color: var(--tag-text);
         font: 10px var(--mono);
+      }
+      .project-tools {
+        display: grid;
+        grid-template-columns: minmax(200px, 1fr) auto auto;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 18px;
+      }
+      .project-search {
+        width: 100%;
+        min-height: 42px;
+        padding: 10px 13px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        background: var(--card);
+        color: var(--ink);
+        font: 13px var(--sans);
+      }
+      .project-search::placeholder { color: var(--muted); }
+      .filter-list { display: flex; flex-wrap: wrap; gap: 6px; }
+      .filter-button, .saved-button, .theme-button {
+        min-height: 38px;
+        padding: 8px 11px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        background: transparent;
+        color: var(--muted);
+        font: 11px var(--sans);
+        cursor: pointer;
+      }
+      .filter-button[aria-pressed="true"], .saved-button[aria-pressed="true"] {
+        border-color: var(--green);
+        background: var(--mint);
+        color: var(--green);
+      }
+      .filter-button:hover, .saved-button:hover, .theme-button:hover { border-color: var(--green); color: var(--green); }
+      .project-results { min-height: 20px; margin: 0 0 12px; color: var(--muted); font-size: 11px; }
+      .storage-notice { margin: 0 0 14px; color: var(--orange); font-size: 12px; }
+      .project-actions { display: flex; gap: 9px; margin-top: 18px; }
+      .project-action {
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        background: transparent;
+        color: var(--green);
+        font: 11px var(--sans);
+        cursor: pointer;
+      }
+      .project-action:hover, .project-action[aria-pressed="true"] { border-color: var(--green); background: var(--mint); }
+      .project[hidden] { display: none; }
+      .empty-state {
+        grid-column: 1 / -1;
+        padding: 30px;
+        border: 1px dashed var(--line);
+        color: var(--muted);
+        text-align: center;
+        font-size: 13px;
+      }
+      .project-dialog {
+        width: min(540px, calc(100% - 32px));
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: var(--card);
+        color: var(--ink);
+      }
+      .project-dialog::backdrop { background: #101914b8; }
+      .dialog-top { display: flex; justify-content: space-between; gap: 16px; }
+      .dialog-close {
+        align-self: start;
+        padding: 5px 9px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .project-dialog h2 { margin: 20px 0 10px; font: 700 25px/1.2 var(--display); letter-spacing: -.05em; }
+      .project-dialog p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+      .project-dialog .tags { margin-top: 16px; }
+      .theme-button { min-width: 38px; color: var(--green); }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
       .about { padding: 78px 0 84px; }
       .about-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 80px; }
@@ -256,7 +368,7 @@
         border: 1px solid var(--line);
         border-radius: 3px;
         color: #45554c;
-        background: #faf9f5;
+        background: var(--skill-bg);
         font-size: 12px;
       }
       .learning { padding: 74px 0 80px; }
@@ -303,15 +415,20 @@
       @media (max-width: 760px) {
         .shell { width: min(100% - 40px, 580px); }
         .topbar { min-height: 72px; }
-        .nav { gap: 17px; }
+        .nav { gap: 12px; }
         .nav a { font-size: 12px; }
         .nav a:nth-child(2) { display: none; }
         .nav .nav-cta { padding: 9px 12px; }
+        .theme-button { padding: 7px; }
         .hero { min-height: 0; grid-template-columns: 1fr; gap: 40px; padding: 67px 0 62px; }
         h1 { font-size: clamp(54px, 11vw, 75px); }
         .hero-card { min-height: 310px; }
         .section-head { align-items: start; flex-direction: column; }
         .section-intro { max-width: 520px; }
+        .project-tools { grid-template-columns: 1fr auto; }
+        .project-search { grid-column: 1 / -1; }
+        .filter-list { grid-column: 1 / -1; grid-row: 2; }
+        .saved-button { grid-column: 2; grid-row: 2; }
         .projects, .about, .toolkit, .learning { padding-top: 60px; padding-bottom: 64px; }
         .about-grid, .toolkit-layout, .learning-grid { grid-template-columns: 1fr; gap: 26px; }
         .contact { padding: 32px 26px; }
@@ -319,8 +436,12 @@
       }
       @media (max-width: 500px) {
         .shell { width: calc(100% - 32px); }
-        .nav { gap: 12px; }
+        .nav { gap: 8px; }
         .nav a:first-child { display: none; }
+        .nav .nav-cta { padding: 8px 9px; }
+        .filter-list { gap: 4px; }
+        .filter-button { padding: 7px; font-size: 10px; }
+        .project-dialog { padding: 22px; }
         .hero-actions { gap: 16px; }
         .button { padding: 12px 14px; }
         .project-grid { grid-template-columns: 1fr; }
@@ -343,6 +464,7 @@
           <a href="#about">About</a>
           <a href="#toolkit">Skills</a>
           <a class="nav-cta" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+          <button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">◐</button>
         </nav>
       </header>
 
@@ -378,31 +500,63 @@
             </div>
             <p class="section-intro">A mix of embedded systems, electronics, and practical tooling—projects that let me learn by making.</p>
           </div>
-          <div class="project-grid">
-            <article class="project">
+          <div class="project-tools" aria-label="Project explorer controls">
+            <label>
+              <span class="sr-only">Search projects by name, description, or technology</span>
+              <input class="project-search" id="project-search" type="search" placeholder="Search projects or technologies…" autocomplete="off">
+            </label>
+            <div class="filter-list" role="group" aria-label="Filter projects by category">
+              <button class="filter-button" type="button" data-category-filter="all" aria-pressed="true">All</button>
+              <button class="filter-button" type="button" data-category-filter="embedded" aria-pressed="false">Embedded &amp; IoT</button>
+              <button class="filter-button" type="button" data-category-filter="electronics" aria-pressed="false">Electronics</button>
+              <button class="filter-button" type="button" data-category-filter="software" aria-pressed="false">Software</button>
+            </div>
+            <button class="saved-button" id="saved-toggle" type="button" aria-pressed="false">Saved <span id="saved-count">0</span></button>
+          </div>
+          <p class="project-results" id="project-results" role="status" aria-live="polite"></p>
+          <p class="storage-notice" id="storage-notice" role="status" hidden></p>
+          <div class="project-grid" id="project-grid">
+            <article class="project" data-project-id="sensor-firmware" data-category="embedded">
               <div class="project-top"><span class="project-number">01</span><span class="project-type">Embedded systems</span></div>
               <h3>18-Sensor Arduino &amp; Proteus Firmware Suite</h3>
               <p>Arduino firmware for an 18-sensor setup, with circuit simulation and compiled HEX firmware for testing the full design.</p>
               <div class="tags"><span class="tag">Arduino</span><span class="tag">C / C++</span><span class="tag">Proteus</span><span class="tag">HEX firmware</span></div>
+              <div class="project-actions">
+                <button class="project-action" type="button" data-project-details>Project details</button>
+                <button class="project-action" type="button" data-project-save aria-pressed="false">Save project</button>
+              </div>
             </article>
-            <article class="project">
+            <article class="project" data-project-id="vehicle-impact" data-category="embedded">
               <div class="project-top"><span class="project-number">02</span><span class="project-type">IoT · Safety</span></div>
               <h3>Vehicle Impact Detection System</h3>
               <p>An IoT concept combining embedded sensors, vehicle-impact detection, telemetry, and an alert architecture.</p>
               <div class="tags"><span class="tag">IoT</span><span class="tag">Sensors</span><span class="tag">Telemetry</span><span class="tag">Alert systems</span></div>
+              <div class="project-actions">
+                <button class="project-action" type="button" data-project-details>Project details</button>
+                <button class="project-action" type="button" data-project-save aria-pressed="false">Save project</button>
+              </div>
             </article>
-            <article class="project">
+            <article class="project" data-project-id="decade-counter" data-category="electronics">
               <div class="project-top"><span class="project-number">03</span><span class="project-type">Digital electronics</span></div>
               <h3>Sequential Decade Counter &amp; SPICE Netlist</h3>
               <p>Sequential digital-logic design explored through SPICE netlists and circuit simulation tools.</p>
               <div class="tags"><span class="tag">Digital logic</span><span class="tag">SPICE</span><span class="tag">Multisim</span><span class="tag">Proteus</span></div>
+              <div class="project-actions">
+                <button class="project-action" type="button" data-project-details>Project details</button>
+                <button class="project-action" type="button" data-project-save aria-pressed="false">Save project</button>
+              </div>
             </article>
-            <article class="project">
+            <article class="project" data-project-id="adb-audio-toolkit" data-category="software">
               <div class="project-top"><span class="project-number">04</span><span class="project-type">Developer tooling</span></div>
               <h3>Android ADB &amp; Windows Audio Toolkit</h3>
               <p>PowerShell tools for Android ADB workflows and Bluetooth AAC audio diagnostics on Windows.</p>
               <div class="tags"><span class="tag">PowerShell 5.1</span><span class="tag">Android ADB</span><span class="tag">Bluetooth</span><span class="tag">AAC</span></div>
+              <div class="project-actions">
+                <button class="project-action" type="button" data-project-details>Project details</button>
+                <button class="project-action" type="button" data-project-save aria-pressed="false">Save project</button>
+              </div>
             </article>
+            <p class="empty-state" id="empty-projects" hidden>No projects match those filters. Try another search or clear the filters.</p>
           </div>
         </section>
 
@@ -469,5 +623,15 @@
         <span>Built with curiosity.</span>
       </footer>
     </div>
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-top">
+        <span class="section-kicker" id="dialog-category"></span>
+        <button class="dialog-close" type="button" data-dialog-close aria-label="Close project details">Close</button>
+      </div>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-description"></p>
+      <div class="tags" id="dialog-tags" aria-label="Project technologies"></div>
+    </dialog>
+    <script type="module" src="./app.mjs"></script>
   </body>
 </html>

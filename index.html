@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Portfolio of Nagulapalli Lakshmi Kanth — ECE student building embedded, IoT, and software projects.">
+  <title>Nagulapalli Lakshmi Kanth | ECE &amp; Embedded Systems</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0b1020;
+      --surface: #111a2e;
+      --surface-raised: #151f36;
+      --text: #edf2ff;
+      --muted: #a8b3cc;
+      --accent: #76e4c3;
+      --accent-strong: #38cda4;
+      --border: rgba(181, 198, 229, .14);
+      --content-width: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 4%, rgba(56, 205, 164, .12), transparent 34rem),
+        var(--background);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+    .wrap { width: min(var(--content-width), calc(100% - 2.5rem)); margin-inline: auto; }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -5rem;
+      z-index: 5;
+      padding: .65rem 1rem;
+      border-radius: .5rem;
+      background: var(--accent);
+      color: #07130f;
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 16, 32, .88);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      color: var(--accent);
+      font-weight: 750;
+      letter-spacing: -.03em;
+      text-decoration: none;
+    }
+
+    nav { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; }
+    nav a { color: var(--muted); font-size: .92rem; text-decoration: none; }
+    nav a:hover { color: var(--text); }
+
+    main { overflow: hidden; }
+
+    .hero {
+      min-height: 550px;
+      display: grid;
+      align-content: center;
+      padding-block: 6rem 5.5rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 .8rem;
+      color: var(--accent);
+      font-size: .82rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: 0;
+      font-size: clamp(2.8rem, 8vw, 5.7rem);
+      line-height: 1.04;
+      letter-spacing: -.065em;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .intro {
+      max-width: 680px;
+      margin: 1.5rem 0 0;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: .65rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: .65rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { border-color: var(--accent); background: var(--accent); color: #07130f; }
+    .button.secondary { background: rgba(255, 255, 255, .03); }
+
+    section { padding-block: 4.5rem; border-top: 1px solid var(--border); }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.045em; }
+    .section-note { margin: 0; color: var(--muted); }
+
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+
+    .card {
+      min-height: 220px;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      background: linear-gradient(145deg, rgba(21, 31, 54, .94), rgba(17, 26, 46, .78));
+    }
+
+    .card-number { color: var(--accent); font-size: .8rem; font-weight: 750; letter-spacing: .1em; }
+    h3 { margin: .65rem 0 .55rem; font-size: 1.2rem; line-height: 1.35; }
+    .card p { margin: 0; color: var(--muted); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.2rem; }
+    .tag {
+      padding: .25rem .6rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: #cbd6ed;
+      font-size: .78rem;
+    }
+
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 2rem; }
+    .about-copy { max-width: 650px; color: var(--muted); }
+    .about-copy p:first-child { margin-top: 0; }
+
+    .education {
+      padding: 1.4rem;
+      border-left: 2px solid var(--accent);
+      border-radius: 0 .8rem .8rem 0;
+      background: var(--surface);
+    }
+
+    .education p { margin: .25rem 0; color: var(--muted); }
+    .education strong { color: var(--text); }
+
+    .skill-list { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .skill-list span {
+      padding: .55rem .85rem;
+      border: 1px solid var(--border);
+      border-radius: .6rem;
+      background: rgba(255, 255, 255, .025);
+      color: #d3dcf0;
+      font-size: .92rem;
+    }
+
+    .contact-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: clamp(1.5rem, 5vw, 3rem);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      background: linear-gradient(120deg, rgba(56, 205, 164, .12), rgba(17, 26, 46, .8) 52%);
+    }
+
+    .contact-panel p { margin: .5rem 0 0; color: var(--muted); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: .7rem; }
+    .contact-links a { color: var(--accent); text-underline-offset: 4px; }
+
+    footer { padding-block: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
+
+    @media (max-width: 700px) {
+      .nav { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: .9rem; gap: .5rem; }
+      nav { gap: .35rem 1rem; }
+      .hero { min-height: 480px; padding-block: 4.5rem; }
+      .project-grid, .about-grid { grid-template-columns: 1fr; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: .25rem; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+      section { padding-block: 3.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">LK<span aria-hidden="true">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <p class="eyebrow">ECE student · Embedded systems · Software</p>
+        <h1 id="hero-title">Hi, I’m <span>Nagulapalli<br class="desktop-break"> Lakshmi Kanth.</span></h1>
+        <p class="intro">I’m an Electronics &amp; Communication Engineering student who enjoys turning ideas into practical projects across embedded systems, IoT, digital design, and software tooling.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Explore my projects <span aria-hidden="true">&nbsp;↓</span></a>
+          <a class="button secondary" href="mailto:lakshmikanthaliaslucky@gmail.com">Get in touch</a>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <h2 id="projects-title">Selected projects</h2>
+          <p class="section-note">A mix of hardware, firmware, and developer tools.</p>
+        </div>
+        <div class="project-grid">
+          <article class="card">
+            <span class="card-number">01 / EMBEDDED</span>
+            <h3>18-Sensor Arduino &amp; Proteus Firmware Suite</h3>
+            <p>A multi-sensor firmware project built around Arduino and C/C++, with circuit simulation in Proteus and compiled HEX firmware.</p>
+            <div class="tags"><span class="tag">Arduino</span><span class="tag">C/C++</span><span class="tag">Proteus</span></div>
+          </article>
+          <article class="card">
+            <span class="card-number">02 / IoT</span>
+            <h3>Vehicle Impact Detection System</h3>
+            <p>An IoT concept combining embedded sensors, telemetry, and an alert architecture to detect and communicate vehicle impacts.</p>
+            <div class="tags"><span class="tag">IoT</span><span class="tag">Sensors</span><span class="tag">Telemetry</span></div>
+          </article>
+          <article class="card">
+            <span class="card-number">03 / DIGITAL DESIGN</span>
+            <h3>Sequential Decade Counter &amp; SPICE Netlist</h3>
+            <p>A digital logic design project exploring a sequential decade counter through circuit simulation and SPICE netlist work.</p>
+            <div class="tags"><span class="tag">Digital logic</span><span class="tag">SPICE</span><span class="tag">Multisim</span><span class="tag">Proteus</span></div>
+          </article>
+          <article class="card">
+            <span class="card-number">04 / DEVELOPER TOOLS</span>
+            <h3>Android ADB &amp; Windows PowerShell Audio Toolkit</h3>
+            <p>A PowerShell 5.1 toolkit using Android ADB for Bluetooth audio and AAC diagnostics across Windows and Android devices.</p>
+            <div class="tags"><span class="tag">PowerShell 5.1</span><span class="tag">Android ADB</span><span class="tag">Bluetooth</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <div class="section-heading">
+          <h2 id="about-title">A little about me</h2>
+          <p class="section-note">Curious by nature, hands-on by choice.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>I’m studying Electronics &amp; Communication Engineering at RGUKT Nuzvid (IIIT Nuzvid), where I’m building a foundation in electronics, computing, and engineering design.</p>
+            <p>I’m interested in opportunities to learn through collaboration, including the MLH Fellowship and summer engineering internships. My projects bring together the physical and software sides of engineering—from sensor systems and circuit simulation to practical command-line tools.</p>
+          </div>
+          <aside class="education" aria-label="Education">
+            <p class="eyebrow">Education</p>
+            <p><strong>B.Tech, Electronics &amp; Communication Engineering</strong></p>
+            <p>RGUKT Nuzvid (IIIT Nuzvid)</p>
+            <p>Andhra Pradesh · 2025–2029</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-title">
+        <div class="section-heading">
+          <h2 id="skills-title">Tools I work with</h2>
+          <p class="section-note">Growing through coursework and hands-on projects.</p>
+        </div>
+        <div class="skill-list" aria-label="Technical skills">
+          <span>Arduino</span><span>C/C++</span><span>Python</span><span>Proteus</span>
+          <span>Multisim</span><span>SPICE</span><span>MATLAB</span><span>PowerShell</span>
+          <span>Android ADB</span><span>HTML / CSS / JavaScript</span><span>Git &amp; GitHub</span>
+          <span>GitHub Pages</span><span>Microsoft Azure for Students</span><span>Lucidchart</span>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow">Let’s connect</p>
+            <h2 id="contact-title">Have an opportunity or an idea?</h2>
+            <p>I’d be glad to hear from you.</p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:lakshmikanthaliaslucky@gmail.com">Email</a>
+            <a href="https://github.com/Whitedevil-ui-bot" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://learn.microsoft.com/en-us/users/lakshmikanthnagulapalli-6813/" target="_blank" rel="noopener noreferrer">Microsoft Learn</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">© 2026 Nagulapalli Lakshmi Kanth · Built with care.</div>
+  </footer>
+</body>
+</html>

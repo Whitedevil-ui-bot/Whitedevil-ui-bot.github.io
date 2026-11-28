@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f6f2">
+    <meta name="description" content="The personal website of Lakshmikanth.">
+    <title>Lakshmikanth — Personal website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f7f6f2;
+        --ink: #17241f;
+        --muted: #65726b;
+        --line: #dedfd8;
+        --green: #245c45;
+        --mint: #dcebe1;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "DM Sans", sans-serif;
+        --display: "Manrope", sans-serif;
+        --mono: "DM Mono", monospace;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      .page-shell { width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
+      .topbar {
+        min-height: 88px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+      .wordmark {
+        font-family: var(--display);
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: -.055em;
+        text-decoration: none;
+      }
+      .wordmark span { color: var(--green); }
+      nav { display: flex; align-items: center; gap: 34px; }
+      nav a {
+        color: var(--muted);
+        font-size: 13px;
+        text-decoration: none;
+        transition: color .2s ease;
+      }
+      nav a:hover, nav a:focus-visible { color: var(--green); }
+      nav .nav-contact {
+        padding: 11px 16px;
+        border: 1px solid #b9c9be;
+        border-radius: 999px;
+        color: var(--green);
+      }
+      .hero {
+        min-height: 640px;
+        display: grid;
+        grid-template-columns: 1.15fr .85fr;
+        align-items: center;
+        gap: 44px;
+        padding: 70px 0 86px;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--green);
+        font: 11px var(--mono);
+        letter-spacing: .11em;
+        text-transform: uppercase;
+      }
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #5e9d72;
+        box-shadow: 0 0 0 4px #5e9d721c;
+      }
+      h1 {
+        max-width: 650px;
+        margin: 27px 0 22px;
+        font: 500 clamp(54px, 7.4vw, 94px)/.99 var(--display);
+        letter-spacing: -.085em;
+      }
+      h1 em {
+        color: var(--green);
+        font-family: var(--serif);
+        font-weight: 400;
+        letter-spacing: -.075em;
+      }
+      .hero-copy {
+        max-width: 460px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.8;
+      }
+      .hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 34px; }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 19px;
+        border-radius: 4px;
+        background: var(--green);
+        color: white;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform .2s ease, background .2s ease;
+      }
+      .button:hover { transform: translateY(-2px); background: #194733; }
+      .text-link {
+        color: var(--ink);
+        font-size: 13px;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 5px;
+      }
+      .hero-art {
+        position: relative;
+        min-height: 390px;
+        display: grid;
+        place-items: center;
+      }
+      .orbit {
+        position: absolute;
+        width: min(100%, 390px);
+        aspect-ratio: 1;
+        border: 1px solid #cbd9ce;
+        border-radius: 50%;
+      }
+      .orbit::before, .orbit::after {
+        position: absolute;
+        content: "";
+        border: 1px solid #dfe5dc;
+        border-radius: 50%;
+      }
+      .orbit::before { inset: 12%; }
+      .orbit::after { inset: 25%; }
+      .orbit-dot {
+        position: absolute;
+        z-index: 1;
+        top: 17%;
+        right: 12%;
+        width: 13px;
+        height: 13px;
+        border: 3px solid var(--paper);
+        border-radius: 50%;
+        background: #b87555;
+        box-shadow: 0 0 0 1px #b87555;
+      }
+      .monogram {
+        position: relative;
+        z-index: 2;
+        width: 205px;
+        height: 205px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--mint);
+        color: var(--green);
+        font: 500 82px/.9 var(--serif);
+        letter-spacing: -.1em;
+        padding-right: 10px;
+      }
+      .art-note {
+        position: absolute;
+        right: -2px;
+        bottom: 30px;
+        color: var(--muted);
+        font: 10px var(--mono);
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        writing-mode: vertical-rl;
+      }
+      .section-rule { border-top: 1px solid var(--line); }
+      .about {
+        display: grid;
+        grid-template-columns: .7fr 1.3fr;
+        gap: 90px;
+        padding: 92px 0 100px;
+      }
+      .section-label {
+        margin: 3px 0 0;
+        color: var(--green);
+        font: 11px var(--mono);
+        letter-spacing: .1em;
+        text-transform: uppercase;
+      }
+      .about h2 {
+        max-width: 650px;
+        margin: 0 0 24px;
+        font: 500 clamp(31px, 4vw, 48px)/1.2 var(--display);
+        letter-spacing: -.06em;
+      }
+      .about h2 em { color: var(--green); font-family: var(--serif); font-weight: 400; }
+      .about-copy {
+        max-width: 610px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .bottom-line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 28px 0 34px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .footer-mark { color: var(--ink); font-family: var(--display); font-weight: 700; }
+      .footer-link { color: var(--green); text-decoration: none; }
+      .footer-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+      :focus-visible { outline: 2px solid #397254; outline-offset: 4px; }
+
+      @media (max-width: 760px) {
+        .page-shell { width: min(100% - 40px, 560px); }
+        .topbar { min-height: 72px; }
+        nav { gap: 18px; }
+        nav a { font-size: 12px; }
+        nav a:nth-child(2) { display: none; }
+        nav .nav-contact { padding: 9px 12px; }
+        .hero { min-height: unset; grid-template-columns: 1fr; gap: 20px; padding: 80px 0 54px; }
+        h1 { font-size: clamp(56px, 13vw, 82px); }
+        .hero-copy { font-size: 15px; }
+        .hero-art { min-height: 320px; }
+        .orbit { width: 290px; }
+        .monogram { width: 155px; height: 155px; font-size: 64px; }
+        .art-note { right: 5%; bottom: 14px; }
+        .about { grid-template-columns: 1fr; gap: 28px; padding: 62px 0 70px; }
+      }
+      @media (max-width: 420px) {
+        .page-shell { width: calc(100% - 32px); }
+        nav { gap: 13px; }
+        .hero-actions { gap: 17px; }
+        .button { padding: 13px 15px; }
+        .bottom-line { align-items: flex-start; flex-direction: column; gap: 10px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Lakshmikanth home">L<span>.</span></a>
+        <nav aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#about">A little more</a>
+          <a class="nav-contact" href="https://github.com/Whitedevil-ui-bot" target="_blank" rel="noreferrer">Find me online <span aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="intro-title">
+          <div>
+            <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> A small corner of the internet</div>
+            <h1 id="intro-title">Hello, I'm<br><em>Lakshmikanth.</em></h1>
+            <p class="hero-copy">Welcome to my personal space on the web. A place for the things I make, the ideas I explore, and whatever comes next.</p>
+            <div class="hero-actions">
+              <a class="button" href="#about">A little about me <span aria-hidden="true">↓</span></a>
+              <a class="text-link" href="https://github.com/Whitedevil-ui-bot" target="_blank" rel="noreferrer">Visit my GitHub ↗</a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit"><span class="orbit-dot"></span></div>
+            <div class="monogram">L.</div>
+            <span class="art-note">Curious by nature · Always learning</span>
+          </div>
+        </section>
+
+        <section class="about section-rule" id="about" aria-labelledby="about-title">
+          <p class="section-label">A little about this place</p>
+          <div>
+            <h2 id="about-title">A work in progress, <em>just like me.</em></h2>
+            <p class="about-copy">This is my home on the internet—a simple place to introduce myself and share what I'm working on. I'll add more as the story unfolds. For now, you can find me over on GitHub.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="bottom-line">
+        <span class="footer-mark">Lakshmikanth<span style="color: var(--green)">.</span></span>
+        <span>Made with care, and room to grow.</span>
+        <a class="footer-link" href="https://github.com/Whitedevil-ui-bot" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </footer>
+    </div>
+  </body>
+</html>

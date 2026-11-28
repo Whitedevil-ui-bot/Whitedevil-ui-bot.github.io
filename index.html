@@ -3,29 +3,34 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f7f6f2">
-    <meta name="description" content="The personal website of Lakshmikanth.">
-    <title>Lakshmikanth — Personal website</title>
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="Nagulapalli Lakshmi Kanth — ECE student, aspiring software engineer, and builder of embedded and software projects.">
+    <meta property="og:title" content="Lakshmi Kanth — Engineer in the making">
+    <meta property="og:description" content="ECE student at RGUKT Nuzvid, exploring embedded systems, electronics, and software.">
+    <meta property="og:type" content="website">
+    <title>Lakshmi Kanth — Engineer in the making</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
       :root {
         color-scheme: light;
-        --paper: #f7f6f2;
+        --paper: #f5f4ef;
+        --card: #fffefa;
         --ink: #17241f;
-        --muted: #65726b;
+        --muted: #64716a;
         --line: #dedfd8;
         --green: #245c45;
-        --mint: #dcebe1;
-        --serif: Georgia, "Times New Roman", serif;
+        --green-dark: #193f31;
+        --mint: #e2eee5;
+        --orange: #b96c45;
         --sans: "DM Sans", sans-serif;
         --display: "Manrope", sans-serif;
         --mono: "DM Mono", monospace;
       }
 
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
+      html { scroll-behavior: smooth; scroll-padding-top: 30px; }
       body {
         margin: 0;
         background: var(--paper);
@@ -34,54 +39,50 @@
         -webkit-font-smoothing: antialiased;
       }
       a { color: inherit; }
-      .page-shell { width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
+      .shell { width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
       .topbar {
-        min-height: 88px;
+        min-height: 82px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         border-bottom: 1px solid var(--line);
       }
       .wordmark {
-        font-family: var(--display);
-        font-size: 15px;
-        font-weight: 800;
-        letter-spacing: -.055em;
+        color: var(--ink);
+        font: 800 16px var(--display);
+        letter-spacing: -.06em;
         text-decoration: none;
       }
-      .wordmark span { color: var(--green); }
-      nav { display: flex; align-items: center; gap: 34px; }
-      nav a {
+      .wordmark span, .accent { color: var(--green); }
+      .nav { display: flex; align-items: center; gap: 30px; }
+      .nav a {
         color: var(--muted);
         font-size: 13px;
         text-decoration: none;
-        transition: color .2s ease;
       }
-      nav a:hover, nav a:focus-visible { color: var(--green); }
-      nav .nav-contact {
-        padding: 11px 16px;
+      .nav a:hover, .nav a:focus-visible { color: var(--green); }
+      .nav .nav-cta {
+        padding: 10px 15px;
         border: 1px solid #b9c9be;
         border-radius: 999px;
         color: var(--green);
       }
       .hero {
-        min-height: 640px;
+        min-height: 610px;
         display: grid;
         grid-template-columns: 1.15fr .85fr;
         align-items: center;
-        gap: 44px;
-        padding: 70px 0 86px;
+        gap: 52px;
+        padding: 74px 0 84px;
       }
-      .eyebrow {
-        display: flex;
-        align-items: center;
-        gap: 10px;
+      .eyebrow, .section-kicker {
         color: var(--green);
         font: 11px var(--mono);
-        letter-spacing: .11em;
+        letter-spacing: .1em;
         text-transform: uppercase;
       }
-      .status-dot {
+      .eyebrow { display: flex; align-items: center; gap: 10px; }
+      .live-dot {
         width: 7px;
         height: 7px;
         border-radius: 50%;
@@ -89,30 +90,26 @@
         box-shadow: 0 0 0 4px #5e9d721c;
       }
       h1 {
-        max-width: 650px;
-        margin: 27px 0 22px;
-        font: 500 clamp(54px, 7.4vw, 94px)/.99 var(--display);
-        letter-spacing: -.085em;
-      }
-      h1 em {
-        color: var(--green);
-        font-family: var(--serif);
-        font-weight: 400;
+        max-width: 700px;
+        margin: 25px 0 20px;
+        font: 700 clamp(52px, 7vw, 82px)/1.02 var(--display);
         letter-spacing: -.075em;
       }
+      h1 span { color: var(--green); }
       .hero-copy {
-        max-width: 460px;
+        max-width: 540px;
         margin: 0;
         color: var(--muted);
-        font-size: 17px;
-        line-height: 1.8;
+        font-size: 16px;
+        line-height: 1.85;
       }
-      .hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 34px; }
+      .hero-copy strong { color: var(--ink); font-weight: 600; }
+      .hero-actions { display: flex; align-items: center; gap: 23px; margin-top: 30px; }
       .button {
         display: inline-flex;
         align-items: center;
         gap: 12px;
-        padding: 14px 19px;
+        padding: 13px 18px;
         border-radius: 4px;
         background: var(--green);
         color: white;
@@ -121,135 +118,216 @@
         text-decoration: none;
         transition: transform .2s ease, background .2s ease;
       }
-      .button:hover { transform: translateY(-2px); background: #194733; }
-      .text-link {
-        color: var(--ink);
+      .button:hover { transform: translateY(-2px); background: var(--green-dark); }
+      .under-link {
         font-size: 13px;
         text-decoration-thickness: 1px;
         text-underline-offset: 5px;
       }
-      .hero-art {
+      .hero-card {
         position: relative;
-        min-height: 390px;
-        display: grid;
-        place-items: center;
+        min-height: 360px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 29px;
+        border: 1px solid #d6ded4;
+        border-radius: 5px;
+        background: var(--mint);
       }
-      .orbit {
-        position: absolute;
-        width: min(100%, 390px);
-        aspect-ratio: 1;
-        border: 1px solid #cbd9ce;
-        border-radius: 50%;
-      }
-      .orbit::before, .orbit::after {
+      .hero-card::before, .hero-card::after {
         position: absolute;
         content: "";
-        border: 1px solid #dfe5dc;
+        border: 1px solid #c1d5c7;
         border-radius: 50%;
+        pointer-events: none;
       }
-      .orbit::before { inset: 12%; }
-      .orbit::after { inset: 25%; }
-      .orbit-dot {
-        position: absolute;
-        z-index: 1;
-        top: 17%;
-        right: 12%;
-        width: 13px;
-        height: 13px;
-        border: 3px solid var(--paper);
-        border-radius: 50%;
-        background: #b87555;
-        box-shadow: 0 0 0 1px #b87555;
-      }
-      .monogram {
-        position: relative;
-        z-index: 2;
-        width: 205px;
-        height: 205px;
+      .hero-card::before { width: 300px; height: 300px; right: -112px; top: -105px; }
+      .hero-card::after { width: 215px; height: 215px; right: -70px; top: -63px; }
+      .card-top, .card-bottom { position: relative; z-index: 1; }
+      .card-top { display: flex; justify-content: space-between; align-items: center; }
+      .card-index { color: var(--green); font: 11px var(--mono); letter-spacing: .08em; }
+      .card-symbol {
+        width: 34px;
+        height: 34px;
         display: grid;
         place-items: center;
+        border: 1px solid #b8cdbd;
         border-radius: 50%;
-        background: var(--mint);
         color: var(--green);
-        font: 500 82px/.9 var(--serif);
-        letter-spacing: -.1em;
-        padding-right: 10px;
+        font-size: 16px;
       }
-      .art-note {
+      .hero-card h2 {
+        max-width: 280px;
+        margin: 0 0 10px;
+        font: 700 36px/.99 var(--display);
+        letter-spacing: -.07em;
+      }
+      .hero-card p { margin: 0; color: #53685b; font-size: 13px; line-height: 1.6; }
+      .year-pill {
         position: absolute;
-        right: -2px;
-        bottom: 30px;
+        z-index: 1;
+        top: 45%;
+        right: 12%;
+        display: grid;
+        place-items: center;
+        width: 94px;
+        height: 94px;
+        border: 1px solid #b8cdbd;
+        border-radius: 50%;
+        color: var(--green);
+        font: 12px var(--mono);
+        transform: rotate(12deg);
+      }
+      .section { border-top: 1px solid var(--line); }
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 34px;
+      }
+      .section-head h2 {
+        margin: 10px 0 0;
+        font: 700 clamp(32px, 4vw, 48px)/1.1 var(--display);
+        letter-spacing: -.065em;
+      }
+      .section-intro { max-width: 390px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+      .projects { padding: 82px 0 88px; }
+      .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .project {
+        min-height: 250px;
+        display: flex;
+        flex-direction: column;
+        padding: 25px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--card);
+        transition: border-color .2s ease, transform .2s ease;
+      }
+      .project:hover { transform: translateY(-3px); border-color: #a9c1ae; }
+      .project-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+      .project-number { color: var(--green); font: 11px var(--mono); }
+      .project-type {
+        padding: 6px 9px;
+        border: 1px solid #e1e4dc;
+        border-radius: 999px;
         color: var(--muted);
         font: 10px var(--mono);
-        letter-spacing: .08em;
-        text-transform: uppercase;
-        writing-mode: vertical-rl;
       }
-      .section-rule { border-top: 1px solid var(--line); }
-      .about {
-        display: grid;
-        grid-template-columns: .7fr 1.3fr;
-        gap: 90px;
-        padding: 92px 0 100px;
+      .project h3 { margin: 0 0 10px; font: 700 19px/1.35 var(--display); letter-spacing: -.035em; }
+      .project p { max-width: 480px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+      .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 22px; }
+      .tag {
+        padding: 6px 9px;
+        border-radius: 2px;
+        background: #f0f2ec;
+        color: #52635a;
+        font: 10px var(--mono);
       }
-      .section-label {
-        margin: 3px 0 0;
-        color: var(--green);
-        font: 11px var(--mono);
-        letter-spacing: .1em;
-        text-transform: uppercase;
-      }
-      .about h2 {
-        max-width: 650px;
-        margin: 0 0 24px;
-        font: 500 clamp(31px, 4vw, 48px)/1.2 var(--display);
+      .about { padding: 78px 0 84px; }
+      .about-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 80px; }
+      .about-copy { max-width: 650px; }
+      .about-copy h2 {
+        margin: 0 0 18px;
+        font: 700 clamp(29px, 3.8vw, 43px)/1.2 var(--display);
         letter-spacing: -.06em;
       }
-      .about h2 em { color: var(--green); font-family: var(--serif); font-weight: 400; }
-      .about-copy {
-        max-width: 610px;
-        margin: 0;
-        color: var(--muted);
-        font-size: 15px;
-        line-height: 1.9;
+      .about-copy p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+      .education {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 27px;
+        padding: 17px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
       }
-      .bottom-line {
+      .education strong { display: block; font-size: 13px; }
+      .education span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+      .education .edu-date { flex: 0 0 auto; color: var(--green); font: 11px var(--mono); }
+      .toolkit { padding: 72px 0 78px; }
+      .toolkit-layout { display: grid; grid-template-columns: .7fr 1.3fr; gap: 80px; }
+      .toolkit h2 { margin: 10px 0 0; font: 700 34px/1.1 var(--display); letter-spacing: -.06em; }
+      .skills { display: flex; flex-wrap: wrap; gap: 9px; align-content: start; }
+      .skill {
+        padding: 10px 13px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        color: #45554c;
+        background: #faf9f5;
+        font-size: 12px;
+      }
+      .learning { padding: 74px 0 80px; }
+      .learning-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 80px; }
+      .learning h2 { margin: 10px 0 0; font: 700 34px/1.1 var(--display); letter-spacing: -.06em; }
+      .learning-list { display: grid; gap: 0; }
+      .learning-item {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 24px;
-        padding: 28px 0 34px;
+        gap: 20px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .learning-item:first-child { border-top: 1px solid var(--line); }
+      .learning-item strong { font-size: 13px; }
+      .learning-item span { color: var(--muted); font-size: 12px; text-align: right; }
+      .contact {
+        margin: 20px 0 64px;
+        padding: 44px;
+        border-radius: 5px;
+        background: var(--green-dark);
+        color: white;
+      }
+      .contact .section-kicker { color: #b6d5bd; }
+      .contact-row { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-top: 15px; }
+      .contact h2 { max-width: 560px; margin: 0; font: 700 clamp(31px, 4.5vw, 52px)/1.1 var(--display); letter-spacing: -.06em; }
+      .contact p { max-width: 410px; margin: 14px 0 0; color: #c5d5c9; font-size: 13px; line-height: 1.7; }
+      .contact .button { flex: 0 0 auto; background: #f7f6f2; color: var(--green-dark); }
+      .contact .button:hover { background: white; }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 24px 0 30px;
         border-top: 1px solid var(--line);
         color: var(--muted);
-        font-size: 12px;
+        font-size: 11px;
       }
-      .footer-mark { color: var(--ink); font-family: var(--display); font-weight: 700; }
-      .footer-link { color: var(--green); text-decoration: none; }
-      .footer-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+      .footer a { color: var(--green); text-decoration: none; }
+      .footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
       :focus-visible { outline: 2px solid #397254; outline-offset: 4px; }
 
       @media (max-width: 760px) {
-        .page-shell { width: min(100% - 40px, 560px); }
+        .shell { width: min(100% - 40px, 580px); }
         .topbar { min-height: 72px; }
-        nav { gap: 18px; }
-        nav a { font-size: 12px; }
-        nav a:nth-child(2) { display: none; }
-        nav .nav-contact { padding: 9px 12px; }
-        .hero { min-height: unset; grid-template-columns: 1fr; gap: 20px; padding: 80px 0 54px; }
-        h1 { font-size: clamp(56px, 13vw, 82px); }
-        .hero-copy { font-size: 15px; }
-        .hero-art { min-height: 320px; }
-        .orbit { width: 290px; }
-        .monogram { width: 155px; height: 155px; font-size: 64px; }
-        .art-note { right: 5%; bottom: 14px; }
-        .about { grid-template-columns: 1fr; gap: 28px; padding: 62px 0 70px; }
+        .nav { gap: 17px; }
+        .nav a { font-size: 12px; }
+        .nav a:nth-child(2) { display: none; }
+        .nav .nav-cta { padding: 9px 12px; }
+        .hero { min-height: 0; grid-template-columns: 1fr; gap: 40px; padding: 67px 0 62px; }
+        h1 { font-size: clamp(54px, 11vw, 75px); }
+        .hero-card { min-height: 310px; }
+        .section-head { align-items: start; flex-direction: column; }
+        .section-intro { max-width: 520px; }
+        .projects, .about, .toolkit, .learning { padding-top: 60px; padding-bottom: 64px; }
+        .about-grid, .toolkit-layout, .learning-grid { grid-template-columns: 1fr; gap: 26px; }
+        .contact { padding: 32px 26px; }
+        .contact-row { align-items: start; flex-direction: column; }
       }
-      @media (max-width: 420px) {
-        .page-shell { width: calc(100% - 32px); }
-        nav { gap: 13px; }
-        .hero-actions { gap: 17px; }
-        .button { padding: 13px 15px; }
-        .bottom-line { align-items: flex-start; flex-direction: column; gap: 10px; }
+      @media (max-width: 500px) {
+        .shell { width: calc(100% - 32px); }
+        .nav { gap: 12px; }
+        .nav a:first-child { display: none; }
+        .hero-actions { gap: 16px; }
+        .button { padding: 12px 14px; }
+        .project-grid { grid-template-columns: 1fr; }
+        .project { min-height: 225px; }
+        .education { flex-direction: column; gap: 12px; }
+        .education .edu-date { flex: auto; }
+        .footer { flex-direction: column; }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -257,47 +335,138 @@
     </style>
   </head>
   <body>
-    <div class="page-shell">
+    <div class="shell">
       <header class="topbar">
-        <a class="wordmark" href="#" aria-label="Lakshmikanth home">L<span>.</span></a>
-        <nav aria-label="Main navigation">
+        <a class="wordmark" href="/" aria-label="Lakshmi Kanth home">LK<span>.</span></a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="#projects">Projects</a>
           <a href="#about">About</a>
-          <a href="#about">A little more</a>
-          <a class="nav-contact" href="https://github.com/Whitedevil-ui-bot" target="_blank" rel="noreferrer">Find me online <span aria-hidden="true">↗</span></a>
+          <a href="#toolkit">Skills</a>
+          <a class="nav-cta" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
 
       <main>
         <section class="hero" aria-labelledby="intro-title">
           <div>
-            <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> A small corner of the internet</div>
-            <h1 id="intro-title">Hello, I'm<br><em>Lakshmikanth.</em></h1>
-            <p class="hero-copy">Welcome to my personal space on the web. A place for the things I make, the ideas I explore, and whatever comes next.</p>
+            <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> ECE undergraduate · Class of 2029</div>
+            <h1 id="intro-title">Hello, I'm<br><span>Lakshmi Kanth.</span></h1>
+            <p class="hero-copy">I'm an Electronics &amp; Communication Engineering student at <strong>RGUKT Nuzvid</strong>, drawn to the way hardware and software come together. Currently building with embedded systems, electronics, and code—and looking ahead to the <strong>MLH Fellowship</strong> and summer engineering internships.</p>
             <div class="hero-actions">
-              <a class="button" href="#about">A little about me <span aria-hidden="true">↓</span></a>
-              <a class="text-link" href="https://github.com/Whitedevil-ui-bot" target="_blank" rel="noreferrer">Visit my GitHub ↗</a>
+              <a class="button" href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
+              <a class="under-link" href="https://github.com/Whitedevil-ui-bot" target="_blank" rel="noreferrer">GitHub profile ↗</a>
             </div>
           </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="orbit"><span class="orbit-dot"></span></div>
-            <div class="monogram">L.</div>
-            <span class="art-note">Curious by nature · Always learning</span>
+          <aside class="hero-card" aria-label="Education">
+            <div class="card-top">
+              <span class="card-index">ABOUT / 001</span>
+              <span class="card-symbol" aria-hidden="true">↗</span>
+            </div>
+            <div class="year-pill" aria-hidden="true">2025—29</div>
+            <div class="card-bottom">
+              <h2>Curiosity<br>meets circuitry.</h2>
+              <p>Electronics &amp; Communication Engineering<br>RGUKT Nuzvid · Andhra Pradesh</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="projects section" id="projects" aria-labelledby="projects-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Selected work / 01—04</p>
+              <h2 id="projects-title">Things I've built.</h2>
+            </div>
+            <p class="section-intro">A mix of embedded systems, electronics, and practical tooling—projects that let me learn by making.</p>
+          </div>
+          <div class="project-grid">
+            <article class="project">
+              <div class="project-top"><span class="project-number">01</span><span class="project-type">Embedded systems</span></div>
+              <h3>18-Sensor Arduino &amp; Proteus Firmware Suite</h3>
+              <p>Arduino firmware for an 18-sensor setup, with circuit simulation and compiled HEX firmware for testing the full design.</p>
+              <div class="tags"><span class="tag">Arduino</span><span class="tag">C / C++</span><span class="tag">Proteus</span><span class="tag">HEX firmware</span></div>
+            </article>
+            <article class="project">
+              <div class="project-top"><span class="project-number">02</span><span class="project-type">IoT · Safety</span></div>
+              <h3>Vehicle Impact Detection System</h3>
+              <p>An IoT concept combining embedded sensors, vehicle-impact detection, telemetry, and an alert architecture.</p>
+              <div class="tags"><span class="tag">IoT</span><span class="tag">Sensors</span><span class="tag">Telemetry</span><span class="tag">Alert systems</span></div>
+            </article>
+            <article class="project">
+              <div class="project-top"><span class="project-number">03</span><span class="project-type">Digital electronics</span></div>
+              <h3>Sequential Decade Counter &amp; SPICE Netlist</h3>
+              <p>Sequential digital-logic design explored through SPICE netlists and circuit simulation tools.</p>
+              <div class="tags"><span class="tag">Digital logic</span><span class="tag">SPICE</span><span class="tag">Multisim</span><span class="tag">Proteus</span></div>
+            </article>
+            <article class="project">
+              <div class="project-top"><span class="project-number">04</span><span class="project-type">Developer tooling</span></div>
+              <h3>Android ADB &amp; Windows Audio Toolkit</h3>
+              <p>PowerShell tools for Android ADB workflows and Bluetooth AAC audio diagnostics on Windows.</p>
+              <div class="tags"><span class="tag">PowerShell 5.1</span><span class="tag">Android ADB</span><span class="tag">Bluetooth</span><span class="tag">AAC</span></div>
+            </article>
           </div>
         </section>
 
-        <section class="about section-rule" id="about" aria-labelledby="about-title">
-          <p class="section-label">A little about this place</p>
-          <div>
-            <h2 id="about-title">A work in progress, <em>just like me.</em></h2>
-            <p class="about-copy">This is my home on the internet—a simple place to introduce myself and share what I'm working on. I'll add more as the story unfolds. For now, you can find me over on GitHub.</p>
+        <section class="about section" id="about" aria-labelledby="about-title">
+          <div class="section-kicker">A little about me</div>
+          <div class="about-copy">
+            <h2 id="about-title">Learning across the boundary between circuits and code.</h2>
+            <p>I'm pursuing a B.Tech in Electronics &amp; Communication Engineering at Rajiv Gandhi University of Knowledge Technologies (RGUKT), Nuzvid—also known as IIIT Nuzvid. I enjoy turning ideas into working prototypes, understanding systems from the hardware up, and learning new tools through hands-on projects.</p>
+            <div class="education">
+              <div>
+                <strong>B.Tech, Electronics &amp; Communication Engineering</strong>
+                <span>RGUKT Nuzvid (IIIT Nuzvid) · Andhra Pradesh</span>
+              </div>
+              <span class="edu-date">2025—2029</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="toolkit section" id="toolkit" aria-labelledby="toolkit-title">
+          <div class="toolkit-layout">
+            <div>
+              <p class="section-kicker">Tools I reach for</p>
+              <h2 id="toolkit-title">My toolkit.</h2>
+            </div>
+            <div class="skills" aria-label="Skills">
+              <span class="skill">Arduino</span><span class="skill">C / C++</span><span class="skill">Python</span>
+              <span class="skill">Proteus</span><span class="skill">Multisim</span><span class="skill">SPICE</span>
+              <span class="skill">MATLAB</span><span class="skill">PowerShell</span><span class="skill">Android ADB</span>
+              <span class="skill">HTML / CSS / JS</span><span class="skill">Git &amp; GitHub</span>
+              <span class="skill">GitHub Pages</span><span class="skill">Microsoft Azure</span><span class="skill">Lucidchart</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="learning section" aria-labelledby="learning-title">
+          <div class="learning-grid">
+            <div>
+              <p class="section-kicker">Learning &amp; community</p>
+              <h2 id="learning-title">Growing with good company.</h2>
+            </div>
+            <div class="learning-list">
+              <div class="learning-item"><strong>GitHub Student Developer Pack</strong><span>Student verified</span></div>
+              <div class="learning-item"><strong>Microsoft Azure for Students</strong><span>Student program</span></div>
+              <div class="learning-item"><strong>MLH Fellowship</strong><span>Candidate · aspiring fellow</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+          <p class="section-kicker">Say hello</p>
+          <div class="contact-row">
+            <div>
+              <h2 id="contact-title">Let's build something meaningful.</h2>
+              <p>Open to connecting about engineering, collaborative projects, and summer internship opportunities.</p>
+            </div>
+            <a class="button" href="mailto:lakshmikanthaliaslucky@gmail.com">Email me <span aria-hidden="true">↗</span></a>
           </div>
         </section>
       </main>
 
-      <footer class="bottom-line">
-        <span class="footer-mark">Lakshmikanth<span style="color: var(--green)">.</span></span>
-        <span>Made with care, and room to grow.</span>
-        <a class="footer-link" href="https://github.com/Whitedevil-ui-bot" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <footer class="footer">
+        <span>Nagulapalli Lakshmi Kanth · ECE '29</span>
+        <span><a href="https://github.com/Whitedevil-ui-bot" target="_blank" rel="noreferrer">GitHub ↗</a> &nbsp;·&nbsp; <a href="https://learn.microsoft.com/en-us/users/lakshmikanthnagulapalli-6813/" target="_blank" rel="noreferrer">Microsoft Learn ↗</a></span>
+        <span>Built with curiosity.</span>
       </footer>
     </div>
   </body>
